@@ -1,8 +1,14 @@
+import sys
 from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+
+# Vercel 등 프로젝트 루트 기준 실행 환경에서도 backend 내부 모듈 임포트 보장
+BASE_DIR = Path(__file__).resolve().parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
 
 from routers import convert
 
